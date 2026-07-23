@@ -1,0 +1,28 @@
+# repository-bootstrap — affiliate-env
+
+- state: blocked
+- plan: `/tmp/affiliate-platform-revised-plan-v2.md` §1 R0, §5 step 28, §7 D4, §10 D4
+- done:
+  - created a local public-repository scaffold with no remote
+  - documented purpose, authority boundary, branch flow, and pre-contract block
+  - added all-rights-reserved public-not-open-source notice and private security disclosure policy
+  - added ignore rules and a local no-secret repository hygiene check
+  - kept runtime, Kubernetes, environment, URL, schema, secret, image, and deploy content absent
+- local-validation:
+  - `bash -n scripts/check-repository-hygiene.sh` — passed
+  - `scripts/check-repository-hygiene.sh` — passed; tracked-path, ignored-file adversarial probes, secret-pattern adversarial probes, and tracked-content heuristics clean
+  - `git diff --cached --check` — passed before initial commit
+  - repository content audit — only seven governance/hygiene files; no Kubernetes, runtime, environment, URL, schema, image, secret, LICENSE, or deploy content
+  - branch/ref audit — `main` and `develop` point to the same initial commit; no remote configured
+  - post-commit `git status --short --branch` — clean
+  - prohibited build/deploy/apply commands: NOT RUN
+- ci-validation: not-applicable; no remote, application, or deployable content exists
+- workflow: omitted until R0 approves remote protections and required checks; the local script has no external action, build, deploy, network, or credential dependency
+- blockers:
+  - `/home/ioc/affiliate-env` could not be created under the managed filesystem; approved staging fallback is `/tmp/affiliate-env-bootstrap`
+  - remote `hotkhwan/affiliate-env` does not exist and repository creation is a separately approved GitHub mutation
+  - G0, R0 protection/probes, C1, and all D4 predecessors remain incomplete
+- next:
+  - operator creates the remote and protections through the approved R0 mutation
+  - copy this clean exact commit into `/home/ioc/affiliate-env`, add the remote, push `main` and `develop`, then verify anonymous exact-SHA cloning and protection controls
+  - do not begin D4 until the documented gates pass
